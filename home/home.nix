@@ -112,6 +112,11 @@ in
       source = mkDotfileSource "local/bin/btt-export";
     };
 
+    # Pink noise on and off, for a Tinycast custom command.  No `executable`, as for btt-export.
+    ".local/bin/toggle-noise.sh" = lib.mkIf pkgs.stdenv.isDarwin {
+      source = mkDotfileSource "local/bin/toggle-noise.sh";
+    };
+
     ".local/bin/ns.sh" = {
       source = mkDotfileSource "local/bin/ns.sh";
       executable = false;

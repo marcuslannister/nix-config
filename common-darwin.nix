@@ -140,6 +140,7 @@
     delta
     harper # provides harper-ls, the grammar checker Emacs runs through Eglot
     skim # provides `sk`
+    sox # provides `play`, which ~/.local/bin/toggle-noise.sh runs
     # bitwarden-cli
     # Bitwarden client for the Vaultwarden vault; holds API tokens for agents.
     rbw

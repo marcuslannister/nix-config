@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Declare `sox` on every Mac, in `common-darwin.nix`, and link `toggle-noise.sh` from `dotfiles` into `~/.local/bin` on macOS (`home/home.nix`, a live link). On another Mac, the link works after its `~/dotfiles` checkout has the script.
+
 - Link the dotfiles Auto Title config to `~/.config/herdr-auto-title/config.env` in `home/home.nix`, so herdr tab titles show the agent status.
 
 - Set `homebrew.onActivation.autoUpdate = true` again in `darwin/homebrew.nix`, so a switch updates Homebrew and `upgrade = true` upgrades every Declared Leaf on every Mac. With `false`, only mac-mini-m1 upgraded, because its Docker step ran `brew update` itself.
