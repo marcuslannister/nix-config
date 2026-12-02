@@ -170,6 +170,7 @@ in
 
     "herdr/config.toml".source = mkDotfileSource ".config/herdr/config.toml";
     "herdr/plugins/config/herdr-bar/config.json".source = mkDotfileSource ".config/herdr/plugins/config/herdr-bar/config.json";
+    "herdr-auto-title/config.env".source = mkDotfileSource ".config/herdr-auto-title/config.env";
 
     "helix/config.toml".source = mkDotfileSource ".config/helix/config.toml";
 

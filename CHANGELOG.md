@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Link the dotfiles Auto Title config to `~/.config/herdr-auto-title/config.env` in `home/home.nix`, so herdr tab titles show the agent status.
+
 - Set `homebrew.onActivation.autoUpdate = true` again in `darwin/homebrew.nix`, so a switch updates Homebrew and `upgrade = true` upgrades every Declared Leaf on every Mac. With `false`, only mac-mini-m1 upgraded, because its Docker step ran `brew update` itself.
 - Stop Declaring the `docker-desktop` cask on mac-mini-m1, in `darwin/homebrew-mac-mini-m1.nix`, so a switch never stops or upgrades Docker; upgrade it by hand. `darwin/docker-desktop.nix` keeps only the repair of Docker's privileged helpers, which still runs on every switch. Its cask record is dropped by path (`/opt/homebrew/Caskroom/docker-desktop`) on mac-mini-m1 and mac-mini-m4, never by `brew uninstall`, which deletes Docker.app.
 
