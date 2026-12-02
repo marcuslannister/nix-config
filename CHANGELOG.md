@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Link `journal-add.sh` from `dotfiles` into `~/.local/bin` on macOS (`home/home.nix`, a live link). It adds a note to today's Denote journal through `emacsclient`, for a Tinycast command.
+
 - Update the `dotfiles` input for `toggle-noise.sh` (`local/bin`).
 
 - Declare `sox` on every Mac, in `common-darwin.nix`, and link `toggle-noise.sh` from `dotfiles` into `~/.local/bin` on macOS (`home/home.nix`, a live link). On another Mac, the link works after its `~/dotfiles` checkout has the script.

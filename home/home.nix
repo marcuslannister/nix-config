@@ -117,6 +117,12 @@ in
       source = mkDotfileSource "local/bin/toggle-noise.sh";
     };
 
+    # Adds a note to today's Denote journal through emacsclient, for a Tinycast command.
+    # No `executable`, as for btt-export.
+    ".local/bin/journal-add.sh" = lib.mkIf pkgs.stdenv.isDarwin {
+      source = mkDotfileSource "local/bin/journal-add.sh";
+    };
+
     ".local/bin/ns.sh" = {
       source = mkDotfileSource "local/bin/ns.sh";
       executable = false;
