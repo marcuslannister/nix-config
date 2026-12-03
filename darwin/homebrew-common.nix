@@ -60,7 +60,6 @@
       # system utilities
       "appcleaner"
       "sensei"
-      "sloth"
       "tmpdisk"
     ];
   };
