@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- State in `AGENTS.md` that a switch also upgrades Homebrew casks, Leaves, and the global npm tools, so an agent tells the user before it starts one.
+
 - Update the `dotfiles` input for `toggle-noise.sh` (`local/bin`): the noise now stops on screen lock, screen saver, and sleep.
 
 - Link `journal-add.sh` from `dotfiles` into `~/.local/bin` on macOS (`home/home.nix`, a live link). It adds a note to today's Denote journal through `emacsclient`, for a Tinycast command.

@@ -9,6 +9,7 @@ scripts/darwin-switch.sh
 ```
 
 - The script runs `sudo darwin-rebuild switch --flake . --impure`. An agent that types `sudo` itself stops at the Claude Code ask rule `Bash(sudo:*)`; the script does not. On mac-mini-m1 and mac-mini-m4, `rebuildSudoModule` in `flake.nix` lets it run without a password.
+- A switch also updates Homebrew, upgrades every Declared cask and unpinned Leaf, and reinstalls the global npm tools (`npmGlobalTools` in `home/home.nix`). Even a one-package change can replace a running app and take more than 10 minutes. Tell the user this before you start a switch.
 - `--impure` is required: `flake.nix` reads the account name from `SUDO_USER` (or `USER`) at evaluation time.
 - To check a change without applying it, run `darwin-rebuild build --flake . --impure` (no `sudo`).
 - Deploy a Linux node, or fix a failed deploy: read `docs/deploy-linux.md`.
