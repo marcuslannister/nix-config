@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Update the `dotfiles` input for `toggle-noise.sh` (`local/bin`): it now writes each stop event to `watcher.log`.
+
 - State in `AGENTS.md` that a switch also upgrades Homebrew casks, Leaves, and the global npm tools, so an agent tells the user before it starts one.
 
 - Update the `dotfiles` input for `toggle-noise.sh` (`local/bin`): the noise now stops on screen lock, screen saver, and sleep.
