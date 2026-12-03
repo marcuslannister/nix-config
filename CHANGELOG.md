@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- mac-mini-m1 no longer Declares `amethyst`, `fontbase`, `betterdisplay`, `iina`, `sensei`, or `spotify`. The last four moved from `darwin/homebrew-arm.nix` and `darwin/homebrew-common.nix` to the files of mac-mini-m4 and macbook-pro-m1, and `sensei` also to the `macbook-pro-2015` entry in `flake.nix`. The cask lists of those three Macs do not change.
+
 - Remove the `sloth` cask from every Mac, in `darwin/homebrew-common.nix`, and the `forklift` and `orion` casks from mac-mini-m1, in `darwin/homebrew-mac-mini-m1.nix`. `cleanup = "none"` leaves an installed app in place.
 
 - Update the `dotfiles` input for `toggle-noise.sh` (`local/bin`): it now writes each stop event to `watcher.log`.

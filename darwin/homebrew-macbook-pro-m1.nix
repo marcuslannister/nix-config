@@ -36,6 +36,12 @@
     ];
 
     casks = [
+      # not on mac-mini-m1, so not in the shared lists
+      "betterdisplay"
+      "iina"
+      "sensei"
+      "spotify"
+
       "crisp"
       "electrum"
       # Mihomo GUI (chen08209/tap); profile from proxy-config (config-flclash.local.yaml)

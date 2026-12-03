@@ -59,7 +59,6 @@
 
       # system utilities
       "appcleaner"
-      "sensei"
       "tmpdisk"
     ];
   };

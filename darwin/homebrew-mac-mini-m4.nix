@@ -66,6 +66,12 @@
       "crisp"
       "spotifast"
 
+      # not on mac-mini-m1, so not in the shared lists
+      "betterdisplay"
+      "iina"
+      "sensei"
+      "spotify"
+
       # ~/.emacs.d/lisp/init-local.el asks for "Aporetic Sans M Nerd Font", and
       # nixpkgs has no equivalent.  The other 15 font casks this machine carried
       # are gone: 10 are supplied by fonts.packages in common-darwin.nix, and 5

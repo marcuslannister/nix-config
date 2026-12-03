@@ -9,8 +9,9 @@
 # adopting it installed and removed nothing.  It is now a decision as well: a
 # formula promoted here is installed on any of the three that lacks it at the
 # next switch, and one dropped from here leaves all three.  `betterdisplay`,
-# `iina` and `spotify` are deliberately not part of the Intel profile by user
-# choice.
+# `iina` and `spotify` are in the mac-mini-m4 and macbook-pro-m1 files, because
+# mac-mini-m1 does not carry them.  They are deliberately not part of the Intel
+# profile by user choice.
 { ... }:
 
 {
@@ -27,9 +28,6 @@
     ];
 
     casks = [
-      "betterdisplay"
-      "iina"
-      "spotify"
       "dimble"
     ];
   };

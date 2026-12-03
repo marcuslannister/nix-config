@@ -210,6 +210,8 @@
 
           # Intel Mac specific settings
           {
+            # sensei is not in homebrew-common.nix, because mac-mini-m1 does not carry it.
+            homebrew.casks = [ "sensei" ];
             # system.defaults.dock.autohide = false;
           }
         ];
