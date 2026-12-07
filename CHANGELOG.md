@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Drop the `abue-ammar/tinycast` tap from macbook-pro-m1 again, and keep the `tinycast` cask Declared. The tap's `tap_migrations.json` moved the `tinycast` cask to `homebrew/cask`, and the tap now holds only `tinycast-universal`, which this Mac does not use. `cleanup = "none"` leaves the tap installed; remove it with `brew untap abue-ammar/tinycast`.
+
 - Declare the `abue-ammar/tinycast` tap and the `tinycast` cask on macbook-pro-m1 again. Commit `e48e9d2` dropped them on 2026-10-04, but Tinycast has been the launcher in use since 2026-11-02, installed by hand. `brew bundle` upgrades only what the Brewfile Declares, so a switch left that copy at an old version.
 
 - Update the `dotfiles` input for `toggle-noise.sh` (`local/bin`): it now ends a stalled player with SIGKILL after 2 s.

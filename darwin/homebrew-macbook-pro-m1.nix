@@ -8,7 +8,6 @@
 {
   homebrew = {
     taps = [
-      "abue-ammar/tinycast" # tinycast
       "barrybarrywu/tap" # tutti
       "chen08209/tap" # flclash: the author's tap; homebrew/cask has none
       "crmne/tap" # spotifast
