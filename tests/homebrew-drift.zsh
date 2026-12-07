@@ -113,7 +113,15 @@ missing_from() {
   for name in ${@:2}; do (( ${+have[$name]} )) || print -r -- $name; done
 }
 
-expected_formulae=($declared_leaves $dependencies)
+# Build dependencies of emacs-plus@31, which has no bottle and compiles from
+# source (see darwin/homebrew.nix).  A receipt lists runtime dependencies only,
+# so the closure above misses them, and brew keeps them for the next rebuild.
+# Refresh with `brew deps --include-build emacs-plus@31` when that formula changes.
+# shortcut: applies to every host, even one without emacs-plus@31; tighten it if
+# such a host must report these as drift.
+source_build_dependencies=(coreutils gnu-sed gnu-tar grep make pkgconf texinfo)
+
+expected_formulae=($declared_leaves $dependencies $source_build_dependencies)
 
 adopted_formulae=(${(@f)"$(missing_from expected_formulae $installed_formulae)"})
 adopted_casks=(${(@f)"$(missing_from declared_cask_tokens $installed_casks)"})
