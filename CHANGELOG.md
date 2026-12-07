@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Declare the `abue-ammar/tinycast` tap and the `tinycast` cask on macbook-pro-m1 again. Commit `e48e9d2` dropped them on 2026-10-04, but Tinycast has been the launcher in use since 2026-11-02, installed by hand. `brew bundle` upgrades only what the Brewfile Declares, so a switch left that copy at an old version.
+
 - Update the `dotfiles` input for `toggle-noise.sh` (`local/bin`): it now ends a stalled player with SIGKILL after 2 s.
 
 - mac-mini-m1 no longer Declares `amethyst`, `fontbase`, `betterdisplay`, `iina`, `sensei`, or `spotify`. The last four moved from `darwin/homebrew-arm.nix` and `darwin/homebrew-common.nix` to the files of mac-mini-m4 and macbook-pro-m1, and `sensei` also to the `macbook-pro-2015` entry in `flake.nix`. The cask lists of those three Macs do not change.

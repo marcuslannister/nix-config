@@ -8,6 +8,7 @@
 {
   homebrew = {
     taps = [
+      "abue-ammar/tinycast" # tinycast
       "barrybarrywu/tap" # tutti
       "chen08209/tap" # flclash: the author's tap; homebrew/cask has none
       "crmne/tap" # spotifast
@@ -47,6 +48,7 @@
       # Mihomo GUI (chen08209/tap); profile from proxy-config (config-flclash.local.yaml)
       "flclash"
       "spotifast"
+      "tinycast"
       # homebrew/cask has an unrelated Tutti (https://tutti.sh/).  A bare
       # `tutti` installs that cask.  Qualify the name so brew bundle installs
       # this tap and reinstalls when the installed tap differs.
