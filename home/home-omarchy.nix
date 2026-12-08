@@ -31,8 +31,11 @@ in
   home.file.".terminfo/x/xterm-kitty".source = "${pkgs.kitty.terminfo}/share/terminfo/x/xterm-kitty";
 
   # ~/.nix-profile/bin is not on PATH.  ~/.zshenv only adds the Nix installer
-  # profile, and git-ediff-tui execs `emacs`.  ~/.local/bin is already on PATH.
+  # profile, so binaries that hooks or scripts exec directly link into
+  # ~/.local/bin, which is already on PATH.
   home.file.".local/bin/emacs".source = "${emacs31}/bin/emacs";
+  home.file.".local/bin/sd".source = "${pkgs.sd}/bin/sd";
+  home.file.".local/bin/trash".source = "${pkgs.trash-cli}/bin/trash";
 
   home.packages = with pkgs; [
     # kitty from Nix, not pacman, so it matches the Macs' config.
@@ -47,6 +50,8 @@ in
     duf
     dust
     delta
+    sd
+    trash-cli
 
     iperf3
     (callPackage ../pkgs/croc.nix { })
