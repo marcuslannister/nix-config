@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Update the `dotfiles` input for the `agyc` alias in `.config/zsh/.zshrc.personal`: `agy --continue`.
 - Declare `sd` and `trash-cli` for the Omarchy hosts in `home/home-omarchy.nix`, and link `sd` and `trash` into `~/.local/bin` (like `emacs`), so agent rules and `enforce-modern-cli.sh` find both tools on PATH.
 
 - `tests/homebrew-drift.zsh` no longer reports `coreutils`, `gnu-sed`, `gnu-tar`, `grep`, `make`, `pkgconf` and `texinfo` as drift. They are build dependencies of `emacs-plus@31`, which compiles from source, and a keg receipt lists runtime dependencies only. The script keeps them in a fixed list that applies to every host.

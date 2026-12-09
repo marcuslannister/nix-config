@@ -25,11 +25,11 @@
     "dotfiles": {
       "flake": false,
       "locked": {
-        "lastModified": 1796612114,
-        "narHash": "sha256-pS5hhoq9b85TJ3vIVhshoYW4UlNdrreUScW1aA0XwGo=",
+        "lastModified": 1796779655,
+        "narHash": "sha256-ONLzytdoK8rXhMlh3Vmos2LcBuuzVcZWi1dGoo6A/6I=",
         "owner": "marcuslannister",
         "repo": "dotfiles",
-        "rev": "f51140aa71b6733770c4027559de677205ebeb8e",
+        "rev": "09424023c201febae83690c9c212a7cedd087586",
         "type": "github"
       },
       "original": {
