@@ -5,17 +5,13 @@
 # command-line tool with no nixpkgs package is an Exception and carries a
 # comment saying why.
 #
-# On ARM, Emacs comes from the d12frosted/emacs-plus tap.  emacs-plus@31
-# tracks the emacs-31 release series (31.1 as of 2026-08-24) and has no
-# bottle, so every install compiles from source.
-# upgrade = true lets every other Leaf upgrade on activation, but emacs-plus@31
-# must stay pinned -- `brew pin emacs-plus@31` -- or an unrelated
-# `darwin-rebuild switch` turns into a 30-minute build.  `brew bundle` skips
-# pinned formulae when it upgrades, so the pin, not this file, is what holds
-# Emacs back; `brew unpin emacs-plus@31` releases it again.
+# On ARM, Emacs is the prebuilt `emacs-plus-app` cask from the
+# d12frosted/emacs-plus tap.  It carries its own libraries and needs no pin.
+# Do not go back to the source formula: it links Homebrew libraries, so a
+# `brew upgrade` of tree-sitter left the pinned build unable to start.
 #
-# Intel uses the prebuilt `emacs-app` cask: emacs-plus@31 there builds gcc
-# from source (10+ h).  The cask has native-comp but no xwidgets.
+# Intel uses the `emacs-app` cask, because emacs-plus ships no Intel binary.
+# It has native-comp but no xwidgets.
 #
 # cleanup = "none" is deliberate and not a placeholder.  Homebrew 6 refuses
 # `brew bundle --cleanup` without `--force-cleanup`, and that flag also resets
@@ -46,7 +42,6 @@
 { config, lib, username, ... }:
 
 let
-  emacsPrefix = "${config.homebrew.prefix}/opt/emacs-plus@31";
   homebrewTrustHome = "/Users/${username}";
   isArm = config.nixpkgs.hostPlatform.system == "aarch64-darwin";
 in
@@ -64,17 +59,6 @@ in
     done
   '';
 
-  # Homebrew Bundle builds the app bundles inside the keg, where Finder and
-  # Spotlight never look, so copy them into /Applications afterwards.  The
-  # script stops on its own unless the keg holds a new build.  A failed copy
-  # must not abort the switch: activation runs under `set -e`, and a stale
-  # /Applications is a far smaller problem than a system generation that never
-  # finished activating.
-  system.activationScripts.homebrew.text = lib.mkAfter ''
-    /bin/sh ${../scripts/sync-emacs-apps.sh} "${emacsPrefix}" ||
-      echo >&2 "warning: could not sync the Emacs app bundles to /Applications"
-  '';
-
   homebrew = {
     enable = true;
 
@@ -84,23 +68,19 @@ in
     ];
 
     brews = lib.optionals isArm [
-      {
-        name = "emacs-plus@31";
-        args = [ "with-xwidgets" ];
-      }
-
       # herdr: absent from nixpkgs (checked 2026-08-15), no tap needed.
       # Homebrew currently has an ARM bottle but no x86_64 bottle; keep it on
       # ARM rather than compiling its LLVM dependencies on the Intel Mac.
       "herdr"
     ];
 
+    # emacs-plus-app reads its dragon-plus icon from
+    # ~/.config/emacs-plus/build.yml (see home/home.nix).
     casks = [
       "graker"
-    ] ++ lib.optional (!isArm) "emacs-app";
+      (if isArm then "emacs-plus-app" else "emacs-app")
+    ];
 
-    # The dragon-plus icon cannot be passed as a formula arg; it lives in
-    # ~/.config/emacs-plus/build.yml (see home/home.nix).
     onActivation = {
       autoUpdate = true;
       upgrade = true;

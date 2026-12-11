@@ -59,13 +59,18 @@ for b in $declared_brews; do declared_leaves+=(${b:t}); done
 declared_cask_tokens=()
 for c in $declared_casks; do declared_cask_tokens+=(${c:t}); done
 
+# A cask has no keg receipt, so name the formulae that one depends on.
+# emacs-plus-app needs these two for native compilation.
+cask_dependencies=()
+(( ${declared_cask_tokens[(Ie)emacs-plus-app]} )) && cask_dependencies=(gcc libgccjit)
+
 # The closure comes from the receipts, not from `brew deps`, for two reasons.
 # `brew deps` refuses any formula whose tap is missing from Homebrew's trust
 # store, and one refusal blanks a whole batch.  It also answers from the
 # current formula definition rather than from what is installed, so it misses
 # runtime dependencies that are genuinely on disk -- libomp, openssl@4 and
 # readline all went unreported here.  Each keg lists its own.
-dependencies=(${(@f)"$(python3 - $prefix $declared_leaves <<'PY'
+dependencies=(${(@f)"$(python3 - $prefix $declared_leaves $cask_dependencies <<'PY'
 import json, sys, glob, os
 prefix, leaves = sys.argv[1], sys.argv[2:]
 def receipt(name):
@@ -113,15 +118,7 @@ missing_from() {
   for name in ${@:2}; do (( ${+have[$name]} )) || print -r -- $name; done
 }
 
-# Build dependencies of emacs-plus@31, which has no bottle and compiles from
-# source (see darwin/homebrew.nix).  A receipt lists runtime dependencies only,
-# so the closure above misses them, and brew keeps them for the next rebuild.
-# Refresh with `brew deps --include-build emacs-plus@31` when that formula changes.
-# shortcut: applies to every host, even one without emacs-plus@31; tighten it if
-# such a host must report these as drift.
-source_build_dependencies=(coreutils gnu-sed gnu-tar grep make pkgconf texinfo)
-
-expected_formulae=($declared_leaves $dependencies $source_build_dependencies)
+expected_formulae=($declared_leaves $cask_dependencies $dependencies)
 
 adopted_formulae=(${(@f)"$(missing_from expected_formulae $installed_formulae)"})
 adopted_casks=(${(@f)"$(missing_from declared_cask_tokens $installed_casks)"})

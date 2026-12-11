@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- On ARM, install Emacs from the prebuilt `emacs-plus-app` cask, not the pinned `emacs-plus@31` source build: a `brew upgrade` of `tree-sitter` left that build unable to start. Remove `scripts/sync-emacs-apps.sh` and its test, because the cask installs to `/Applications` itself.
 - Update the `dotfiles` input for the `agyc` alias in `.config/zsh/.zshrc.personal`: `agy --continue`.
 - Declare `sd` and `trash-cli` for the Omarchy hosts in `home/home-omarchy.nix`, and link `sd` and `trash` into `~/.local/bin` (like `emacs`), so agent rules and `enforce-modern-cli.sh` find both tools on PATH.
 
