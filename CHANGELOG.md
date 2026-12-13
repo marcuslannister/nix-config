@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add the `herdr-app` cask to the ARM Macs, in `darwin/homebrew-arm.nix`: the app that reads the `.config/herdr-app` files from `dotfiles`.
 - Add the `quickmd` cask (tap `b451c/quickmd`), a Markdown viewer, to the ARM Macs, in `darwin/homebrew-arm.nix`. Update the `dotfiles` input, which now trusts the cask `b451c/quickmd/quickmd`.
 - Link the Herdr app config from `dotfiles` into `~/.config/herdr-app` on macOS: `keys.json`, `settings.json`, the Catppuccin Latte theme, and the `prefix` mod. Update the `dotfiles` input for these files.
 - On ARM, install Emacs from the prebuilt `emacs-plus-app` cask, not the pinned `emacs-plus@31` source build: a `brew upgrade` of `tree-sitter` left that build unable to start. Remove `scripts/sync-emacs-apps.sh` and its test, because the cask installs to `/Applications` itself.

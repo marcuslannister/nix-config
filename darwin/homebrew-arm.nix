@@ -30,6 +30,7 @@
 
     casks = [
       "dimble"
+      "herdr-app"
       "quickmd"
     ];
   };
