@@ -196,6 +196,14 @@ in
   // pkgs.lib.optionalAttrs pkgs.stdenv.isDarwin {
     "emacs-plus/build.yml".text = "icon: dragon-plus\n";
 
+    # Herdr app (the window, not the TUI), whose keys use cmd.  The app writes
+    # settings.json through the link.  It rejects a mod file that links outside
+    # its folder, so the mod links as a whole folder.
+    "herdr-app/keys.json".source = mkDotfileSource ".config/herdr-app/keys.json";
+    "herdr-app/settings.json".source = mkDotfileSource ".config/herdr-app/settings.json";
+    "herdr-app/themes/catppuccin-latte.json".source = mkDotfileSource ".config/herdr-app/themes/catppuccin-latte.json";
+    "herdr-app/mods/prefix".source = mkDotfileSource ".config/herdr-app/mods/prefix";
+
     # Recursive so Karabiner-Elements' automatic_backups/ (not tracked in the
     # dotfiles repo) can keep living alongside the managed files as a real
     # directory, instead of the whole karabiner/ dir becoming one symlink.
