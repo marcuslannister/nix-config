@@ -19,6 +19,7 @@
 
   homebrew = {
     taps = [
+      "b451c/quickmd" # quickmd
       "fif7y/tap" # dimble
       "pouriyajamshidi/tap" # tcping
     ];
@@ -29,6 +30,7 @@
 
     casks = [
       "dimble"
+      "quickmd"
     ];
   };
 }
