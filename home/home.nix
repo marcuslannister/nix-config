@@ -5,10 +5,11 @@ let
   # via buildNpmPackage).  Declared here so the list lives in git; the actual
   # install still hits the npm registry on every activation, so this trades
   # reproducibility for "always current" -- fine for fast-moving agent tools.
+  # Pi is not listed: its managed installer (https://pi.dev/install.sh) pins the
+  # dependencies, and `pi update` updates it.
   npmGlobalTools = [
     "agent-browser"
     "@colbymchenry/codegraph"
-    "@earendil-works/pi-coding-agent"
     "@openai/codex"
     "@playwright/mcp"
   ];
