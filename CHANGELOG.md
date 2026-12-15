@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Copy the shared XDG entries from `home/home.nix` into `home/home-omarchy.nix`. No change to the built profile.
 - Remove `@earendil-works/pi-coding-agent` from `npmGlobalTools` in `home/home.nix`. The Pi managed installer (`https://pi.dev/install.sh`) pins all dependencies and `pi update` updates it; the npm install does not pin transitive dependencies, and each switch installed it again. Install Pi once on each Mac with the installer: on a Mac that has the npm copy, it removes that copy.
 - Add the `herdr-app` cask to the ARM Macs, in `darwin/homebrew-arm.nix`: the app that reads the `.config/herdr-app` files from `dotfiles`.
 - Add the `quickmd` cask (tap `b451c/quickmd`), a Markdown viewer, to the ARM Macs, in `darwin/homebrew-arm.nix`. Update the `dotfiles` input, which now trusts the cask `b451c/quickmd/quickmd`.

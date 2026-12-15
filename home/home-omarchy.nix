@@ -3,7 +3,7 @@
 # tools it ships (eza, ripgrep, fd, fzf, zoxide, git, docker, herdr).  Nix adds only
 # what Omarchy lacks.  zsh itself comes from pacman so /etc/shells lists it;
 # programs.zsh stays off so it does not write a ~/.zshrc over the dotfiles one.
-{ pkgs, nixpkgs-unstable, ... }:
+{ config, pkgs, nixpkgs-unstable, dotfiles, ... }:
 
 let
   # nixpkgs' scmpuff, not the v0.7.0 pin: see home-debian.nix.
@@ -15,6 +15,9 @@ let
     system = pkgs.stdenv.hostPlatform.system;
     config.allowUnfree = true;
   }).emacs-pgtk;
+  # home.nix's mkDotfileSource for a live checkout, which both Omarchy hosts use.
+  mkDotfileSource = file:
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/${file}";
 in
 
 {
@@ -36,6 +39,26 @@ in
   home.file.".local/bin/emacs".source = "${emacs31}/bin/emacs";
   home.file.".local/bin/sd".source = "${pkgs.sd}/bin/sd";
   home.file.".local/bin/trash".source = "${pkgs.trash-cli}/bin/trash";
+
+  # === XDG Configuration ===
+  xdg.configFile = {
+    # Don't forget to run zompile after change these files
+    "zsh/.zshrc.personal".source = mkDotfileSource ".config/zsh/.zshrc.personal";
+    "zsh/.zshrc.fzf".source = mkDotfileSource ".config/zsh/.zshrc.fzf";
+    "kitty/kitty.conf".source = mkDotfileSource ".config/kitty/kitty.conf";
+    "kitty/current-theme.conf".source = mkDotfileSource ".config/kitty/current-theme.conf";
+    "kitty/smart_paste.py".source = mkDotfileSource ".config/kitty/smart_paste.py";
+
+    "herdr/config.toml".source = mkDotfileSource ".config/herdr/config.toml";
+    "herdr/plugins/config/herdr-bar/config.json".source = mkDotfileSource ".config/herdr/plugins/config/herdr-bar/config.json";
+    "herdr-auto-title/config.env".source = mkDotfileSource ".config/herdr-auto-title/config.env";
+
+    "helix/config.toml".source = mkDotfileSource ".config/helix/config.toml";
+
+    "zellij/config.kdl".source = mkDotfileSource "/.config/zellij/config.kdl";
+    "zellij/themes/modus_operandi_tinted.kdl".source = "${dotfiles}/.config/zellij/themes/modus_operandi_tinted.kdl";
+    "zellij/layouts/default.kdl".source = mkDotfileSource ".config/zellij/layouts/default.kdl";
+  };
 
   home.packages = with pkgs; [
     # kitty from Nix, not pacman, so it matches the Macs' config.
