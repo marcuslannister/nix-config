@@ -21,6 +21,7 @@
     taps = [
       "b451c/quickmd" # quickmd
       "fif7y/tap" # dimble
+      "frostming/tap" # cappy
       "pouriyajamshidi/tap" # tcping
     ];
 
@@ -29,6 +30,7 @@
     ];
 
     casks = [
+      "cappy"
       "dimble"
       "herdr-app"
       "quickmd"
