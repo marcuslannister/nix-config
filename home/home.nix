@@ -62,6 +62,17 @@ in
     # Version Control
     ".gitconfig".source = mkDotfileSource ".gitconfig";
 
+    # git reads its own CA bundle, not the macOS keychain, so https://git.lan (a Home LAN CA
+    # certificate) fails with "unable to get local issuer certificate".  Git also reads
+    # ~/.config/git/config next to ~/.gitconfig, so the setting stays out of the public dotfiles repo.
+    # The CA file is not in this public repo: fetch it once from http://npm.lan/ca.crt and check its SHA-256.
+    ".config/git/config" = lib.mkIf pkgs.stdenv.isDarwin {
+      text = ''
+        [http "https://git.lan/"]
+        	sslCAInfo = ${config.home.homeDirectory}/.config/git/home-lan-ca.crt
+      '';
+    };
+
     # Harper user dictionary.  A live link on macOS, so words added in Emacs
     # land in ~/dotfiles; a store copy on other hosts is read-only.
     ".config/harper-ls/dictionary.txt".source = mkDotfileSource ".config/harper-ls/dictionary.txt";
