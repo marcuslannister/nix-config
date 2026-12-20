@@ -3,7 +3,7 @@
 """Print the Homebrew Leaves of this Mac, read from the disk alone.
 
 A Leaf is a formula installed because you asked for it, not because another
-formula depends on it (CONTEXT.md).  Only Leaves are Declared, so this is the
+formula depends on it (GLOSSARY.md).  Only Leaves are Declared, so this is the
 list an adoption starts from, and getting it wrong Declares a dependency that
 Homebrew would have installed anyway.
 

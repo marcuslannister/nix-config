@@ -7,7 +7,7 @@
 #
 # The drift test reads each keg's `runtime_dependencies` to decide which
 # formulae are dependencies of a Declared Leaf and which are Adopted (see
-# CONTEXT.md).  Those lists are written once, at build time, and Homebrew never
+# GLOSSARY.md).  Those lists are written once, at build time, and Homebrew never
 # revises them.  A tab therefore drifts away from the formula it came from, and
 # the drift test inherits the error without any sign:
 #

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Rename `CONTEXT.md` to `GLOSSARY.md`, the current name that the agent skills use, and update the comments that name it. No change to the built profile.
 - Add `tea`, the Gitea CLI (nixpkgs 0.14.0), to the common Mac packages in `common-darwin.nix`, next to `gh`, for the Home LAN Gitea at `https://git.lan`. After the switch, add the login once with `tea login add`.
 - Declare `~/.config/git/config` on macOS, in `home/home.nix`: `http."https://git.lan/".sslCAInfo` points to `~/.config/git/home-lan-ca.crt`, because git uses its own CA bundle and not the keychain, so a clone from the Home LAN Gitea failed with "unable to get local issuer certificate". The CA file stays out of this public repo: fetch it from `http://npm.lan/ca.crt`. The switch keeps an identical hand-made file as `config.backup`; delete it afterwards.
 - Add the `cappy` cask (tap `frostming/tap`), a screenshot app, to the ARM Macs, in `darwin/homebrew-arm.nix`. Update the `dotfiles` input, which now trusts the cask `frostming/tap/cappy`.

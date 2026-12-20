@@ -1,6 +1,6 @@
 # darwin/homebrew.nix
 #
-# What every Darwin host gets from Homebrew.  The rule (see CONTEXT.md): an
+# What every Darwin host gets from Homebrew.  The rule (see GLOSSARY.md): an
 # `.app` bundle belongs to Homebrew, everything else belongs to Nix.  A
 # command-line tool with no nixpkgs package is an Exception and carries a
 # comment saying why.

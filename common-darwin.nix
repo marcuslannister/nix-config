@@ -68,7 +68,7 @@
   # Environment packages.
   #
   # The tools below the base set include mac-mini-m4's Homebrew Leaves, moved
-  # here on 2026-08-12 under the rule in CONTEXT.md: everything that is not an
+  # here on 2026-08-12 under the rule in GLOSSARY.md: everything that is not an
   # app bundle belongs to Nix.  Every one was checked with meta.available on
   # both aarch64-darwin and x86_64-darwin, so the Intel Mac still evaluates.
   environment.systemPackages = with pkgs; [
@@ -183,7 +183,7 @@
     wgcf
     wireguard-tools
     # httping and nexttrace stay on Homebrew: both are Linux-only in nixpkgs
-    # 25.05 (meta.platforms excludes darwin).  See CONTEXT.md, "Exception".
+    # 25.05 (meta.platforms excludes darwin).  See GLOSSARY.md, "Exception".
 
     # dev tools
     autoconf
@@ -254,7 +254,7 @@
   ];
 
   # Fonts that were Homebrew casks.  They are files, not app bundles, so Nix
-  # owns them (see CONTEXT.md); fonts.packages installs into /Library/Fonts.
+  # owns them (see GLOSSARY.md); fonts.packages installs into /Library/Fonts.
   fonts.packages = with pkgs; [
     ibm-plex
     inconsolata

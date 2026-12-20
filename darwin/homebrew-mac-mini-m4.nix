@@ -36,7 +36,7 @@
     # httping, mole, nexttrace and tcping promoted to darwin/homebrew-arm.nix
     # on 2026-08-15 -- all three ARM Macs carried them.
     #
-    # syncthing is the second kind of Exception (see CONTEXT.md): nixpkgs has
+    # syncthing is the second kind of Exception (see GLOSSARY.md): nixpkgs has
     # it, but a loaded launchd agent -- ~/Library/LaunchAgents/syncthing.plist,
     # hand-made in 2021 and outside this repo -- runs the Homebrew binary by
     # absolute path, so removing the formula stops the user's sync.  This

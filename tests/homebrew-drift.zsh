@@ -1,7 +1,7 @@
 #!/usr/bin/env zsh
 
 # Fails when this Mac holds Homebrew packages the flake does not Declare, or
-# Declares packages the Mac does not hold (see CONTEXT.md for both terms).
+# Declares packages the Mac does not hold (see GLOSSARY.md for both terms).
 #
 # The configuration is the complete description of Homebrew, but activation
 # does not enforce it -- `homebrew.onActivation.cleanup` stays "none" because
