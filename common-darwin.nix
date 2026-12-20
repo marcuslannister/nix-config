@@ -202,6 +202,7 @@
     texinfo
     rustup
     gh
+    tea # the Gitea CLI, as gh is for GitHub; used with the Home LAN Gitea at https://git.lan
     go
     hugo
     llvm

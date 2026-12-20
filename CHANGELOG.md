@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- Declare `~/.config/git/config` on macOS, in `home/home.nix`: `http."https://git.lan/".sslCAInfo` points to `~/.config/git/home-lan-ca.crt`, because git uses its own CA bundle and not the keychain, so a clone from the Home LAN Gitea failed with "unable to get local issuer certificate". The CA file stays out of this public repo: fetch it from `http://npm.lan/ca.crt`. Before the first switch, move the hand-made `~/.config/git/config` away, or Home Manager backs it up.
+- Add `tea`, the Gitea CLI (nixpkgs 0.14.0), to the common Mac packages in `common-darwin.nix`, next to `gh`, for the Home LAN Gitea at `https://git.lan`. After the switch, add the login once with `tea login add`.
+- Declare `~/.config/git/config` on macOS, in `home/home.nix`: `http."https://git.lan/".sslCAInfo` points to `~/.config/git/home-lan-ca.crt`, because git uses its own CA bundle and not the keychain, so a clone from the Home LAN Gitea failed with "unable to get local issuer certificate". The CA file stays out of this public repo: fetch it from `http://npm.lan/ca.crt`. The switch keeps an identical hand-made file as `config.backup`; delete it afterwards.
 - Add the `cappy` cask (tap `frostming/tap`), a screenshot app, to the ARM Macs, in `darwin/homebrew-arm.nix`. Update the `dotfiles` input, which now trusts the cask `frostming/tap/cappy`.
 - Copy the shared XDG entries from `home/home.nix` into `home/home-omarchy.nix`. No change to the built profile.
 - Remove `@earendil-works/pi-coding-agent` from `npmGlobalTools` in `home/home.nix`. The Pi managed installer (`https://pi.dev/install.sh`) pins all dependencies and `pi update` updates it; the npm install does not pin transitive dependencies, and each switch installed it again. Install Pi once on each Mac with the installer: on a Mac that has the npm copy, it removes that copy.
