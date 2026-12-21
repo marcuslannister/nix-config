@@ -9,7 +9,7 @@
   homebrew = {
     taps = [
       "barrybarrywu/tap" # tutti
-      "chen08209/tap" # flclash: the author's tap; homebrew/cask has none
+      "chen08209/tap" # flclash, upgraded by hand: the author's tap; homebrew/cask has none
       "crmne/tap" # spotifast
       "daipeihust/tap" # im-select
       "darrylmorley/whatcable" # whatcable-cli
@@ -44,8 +44,10 @@
 
       "crisp"
       "electrum"
-      # Mihomo GUI (chen08209/tap); profile from proxy-config (config-flclash.local.yaml)
-      "flclash"
+      # flclash (chen08209/tap) is not Declared: it is upgraded by hand.  It
+      # cancels Quit and exits later, so the next Quit of `brew upgrade`
+      # launched the old app again while its bundle was replaced.  Quit
+      # FlClash, then run `brew upgrade --cask flclash`, or use its updater.
       "spotifast"
       "tinycast"
       # homebrew/cask has an unrelated Tutti (https://tutti.sh/).  A bare

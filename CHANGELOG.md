@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Stop Declaring the `flclash` cask on macbook-pro-m1, in `darwin/homebrew-macbook-pro-m1.nix`, so a switch never quits or upgrades FlClash; keep its tap `chen08209/tap`. FlClash answers Quit with `NSTerminateCancel` and exits a moment later. During the 0.9.6 → 0.9.7 upgrade on 2026-12-20, the next Quit of the `brew upgrade` loop launched the old app again, which failed to start while Homebrew replaced its bundle; afterwards FlClash had lost its profiles and settings. Upgrade by hand: quit FlClash, then `brew upgrade --cask flclash`, or use the in-app updater. The cask is not removed: `cleanup = "none"`. `tests/homebrew-drift.zsh` now lists it as installed but not Declared, like Docker.
 - Rename `CONTEXT.md` to `GLOSSARY.md`, the current name that the agent skills use, and update the comments that name it. No change to the built profile.
 - Add `tea`, the Gitea CLI (nixpkgs 0.14.0), to the common Mac packages in `common-darwin.nix`, next to `gh`, for the Home LAN Gitea at `https://git.lan`. After the switch, add the login once with `tea login add`.
 - Declare `~/.config/git/config` on macOS, in `home/home.nix`: `http."https://git.lan/".sslCAInfo` points to `~/.config/git/home-lan-ca.crt`, because git uses its own CA bundle and not the keychain, so a clone from the Home LAN Gitea failed with "unable to get local issuer certificate". The CA file stays out of this public repo: fetch it from `http://npm.lan/ca.crt`. The switch keeps an identical hand-made file as `config.backup`; delete it afterwards.
