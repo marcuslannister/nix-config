@@ -49,7 +49,6 @@
       # launched the old app again while its bundle was replaced.  Quit
       # FlClash, then run `brew upgrade --cask flclash`, or use its updater.
       "spotifast"
-      "tinycast"
       # homebrew/cask has an unrelated Tutti (https://tutti.sh/).  A bare
       # `tutti` installs that cask.  Qualify the name so brew bundle installs
       # this tap and reinstalls when the installed tap differs.

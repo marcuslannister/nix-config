@@ -34,6 +34,7 @@
       "dimble"
       "herdr-app"
       "quickmd"
+      "tinycast"
     ];
   };
 }
