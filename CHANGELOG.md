@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Update `nixpkgs` (`2026-09-01` -> `2026-12-21`) and `nixpkgs-darwin` (`2026-09-02` -> `2026-12-22`) in `flake.lock`, advancing Declared `nodejs_24` from `24.19.0` to `24.22.3`.
 - Move the `tinycast` cask from `darwin/homebrew-macbook-pro-m1.nix` to `darwin/homebrew-arm.nix`, so all three ARM Macs declare it. The cask needs macOS 26 or later. mac-mini-m4 also keeps the `raycast` cask.
 - Stop Declaring the `flclash` cask on macbook-pro-m1, in `darwin/homebrew-macbook-pro-m1.nix`, so a switch never quits or upgrades FlClash; keep its tap `chen08209/tap`. FlClash answers Quit with `NSTerminateCancel` and exits a moment later. During the 0.9.6 → 0.9.7 upgrade on 2026-12-20, the next Quit of the `brew upgrade` loop launched the old app again, which failed to start while Homebrew replaced its bundle; afterwards FlClash had lost its profiles and settings. Upgrade by hand: quit FlClash, then `brew upgrade --cask flclash`, or use the in-app updater. The cask is not removed: `cleanup = "none"`. `tests/homebrew-drift.zsh` now lists it as installed but not Declared, like Docker.
 - Rename `CONTEXT.md` to `GLOSSARY.md`, the current name that the agent skills use, and update the comments that name it. No change to the built profile.
